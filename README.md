@@ -1,4 +1,4 @@
-# Atlas API
+# Aarma API
 
 NestJS (Fastify) backend for the Atlas mobile app. It runs on the existing Atlas PostgreSQL 17.11
 database (hosted on Supabase) and is its only backend: it replaced the Supabase SQL functions, which

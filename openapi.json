@@ -4647,7 +4647,7 @@
             "description": "D79 (replaces user_id): the recipient's member row id in the circle (CircleMember.handle); null once they hold no row there."
           },
           "seen_at": {
-            "description": "When the member opened it in Atlas.",
+            "description": "When the member opened it in Aarma.",
             "type": [
               "string",
               "null"
@@ -4732,14 +4732,14 @@
             "type": "integer"
           },
           "recipients": {
-            "description": "Every recipient, by name. `status`: `pending` (not sent yet or being retried), `delivered` (the push provider accepted it), `seen` (the member opened it in Atlas), `failed` (see `failure_reason`).",
+            "description": "Every recipient, by name. `status`: `pending` (not sent yet or being retried), `delivered` (the push provider accepted it), `seen` (the member opened it in Aarma), `failed` (see `failure_reason`).",
             "items": {
               "$ref": "#/components/schemas/TestAlertRecipient"
             },
             "type": "array"
           },
           "seen_count": {
-            "description": "Members who opened it in Atlas.",
+            "description": "Members who opened it in Aarma.",
             "maximum": 9007199254740991,
             "minimum": -9007199254740991,
             "type": "integer"
@@ -4838,8 +4838,8 @@
     }
   },
   "info": {
-    "description": "Atlas backend API. JSON properties are snake_case. Every non-2xx response uses the error envelope; `error.code` keeps the `fn:code` strings of the original SQL functions.",
-    "title": "Atlas API",
+    "description": "Aarma backend API. JSON properties are snake_case. Every non-2xx response uses the error envelope; `error.code` keeps the `fn:code` strings of the original SQL functions.",
+    "title": "Aarma API",
     "version": "0.1.0"
   },
   "openapi": "3.1.0",

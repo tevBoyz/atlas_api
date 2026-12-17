@@ -9,15 +9,15 @@ import { ChannelSenders } from '../notifications/channels/channel-senders';
 export type LinkKind = 'signup' | 'magiclink' | 'recovery';
 
 const SUBJECTS: Record<LinkKind, string> = {
-  signup: 'Confirm your Atlas account',
-  magiclink: 'Your Atlas sign-in link',
-  recovery: 'Reset your Atlas password',
+  signup: 'Confirm your Aarma account',
+  magiclink: 'Your Aarma sign-in link',
+  recovery: 'Reset your Aarma password',
 };
 
 const BODIES: Record<LinkKind, string> = {
   signup: 'Open this link on your phone to confirm your email address',
-  magiclink: 'Open this link on your phone to sign in to Atlas',
-  recovery: 'Open this link on your phone to choose a new Atlas password',
+  magiclink: 'Open this link on your phone to sign in to Aarma',
+  recovery: 'Open this link on your phone to choose a new Aarma password',
 };
 
 /**

@@ -142,7 +142,7 @@ describe('channel and job configuration (API-100-45 to 47, D23-D25)', () => {
       expect(keys).toEqual(['EMAIL_FROM_ADDRESS']);
       expect(message).not.toContain(FAKE_SECRET);
       expect(problemsOf(SENDGRID).keys).toEqual([]);
-      expect(problemsOf({ ...SENDGRID, EMAIL_FROM_NAME: 'Atlas' }).keys).toEqual([]);
+      expect(problemsOf({ ...SENDGRID, EMAIL_FROM_NAME: 'Aarma' }).keys).toEqual([]);
     });
 
     it('the key alone does nothing: the adapter stays fake unless CHANNEL_EMAIL_ADAPTER=sendgrid', () => {
@@ -152,8 +152,8 @@ describe('channel and job configuration (API-100-45 to 47, D23-D25)', () => {
 
     it.each([
       ['EMAIL_FROM_ADDRESS', 'not-an-address'],
-      ['EMAIL_FROM_ADDRESS', 'Atlas <alerts@example.test>'],
-      ['EMAIL_FROM_NAME', 'Atlas\r\nBcc: x@example.test'],
+      ['EMAIL_FROM_ADDRESS', 'Aarma <alerts@example.test>'],
+      ['EMAIL_FROM_NAME', 'Aarma\r\nBcc: x@example.test'],
       ['EMAIL_FROM_NAME', 'x'.repeat(101)],
       ['SENDGRID_API_BASE_URL', 'ftp://api.sendgrid.com'],
       ['CHANNEL_EMAIL_ADAPTER', 'smtp'],

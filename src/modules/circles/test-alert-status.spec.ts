@@ -31,7 +31,7 @@ describe('SCRUM-35 (D68): a recipient state from its delivery rows and receipt',
     });
   });
 
-  it('opened in Atlas → seen, whatever the push did', () => {
+  it('opened in Aarma → seen, whatever the push did', () => {
     const seen = { ...NONE, seen_at: '2026-11-24T10:00:00+00:00' };
     expect(recipientState(seen).status).toBe('seen');
     expect(recipientState({ ...seen, rows: 1, provider_error: true }).status).toBe('seen');

@@ -50,7 +50,7 @@ export class FakePhoneVerifier implements PhoneVerifier {
     this.codes.set(phone, { code, expiresAt: this.now() + OTP_TTL_SECONDS * 1000 });
     const sent = await this.messenger.sms(
       phone,
-      `Your Atlas code is ${code}. It expires in ${OTP_TTL_SECONDS / 60} minutes.`,
+      `Your Aarma code is ${code}. It expires in ${OTP_TTL_SECONDS / 60} minutes.`,
     );
     if (!sent) {
       this.codes.delete(phone);

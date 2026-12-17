@@ -116,7 +116,7 @@ describe('push content (API-100-46 AC3)', () => {
       body: 'Emergency alert: Medical · 10:00 AM',
     });
     expect(pushText({ ...MESSAGE, topic: 'incident.renotified', resident_name: null })).toEqual({
-      title: 'Atlas',
+      title: 'Aarma',
       body: 'Alert sent again: Medical · 10:00 AM',
     });
     // Stage 2 [B8]: Resolved (Safe) is not Closed.
@@ -124,7 +124,7 @@ describe('push content (API-100-46 AC3)', () => {
       'Ada Example is safe · 10:00 AM',
     );
     expect(pushText({ ...MESSAGE, topic: 'incident.resolved', resident_name: null })).toEqual({
-      title: 'Atlas',
+      title: 'Aarma',
       body: 'Your Safety Circle contact is safe · 10:00 AM',
     });
     expect(pushText({ ...MESSAGE, occurred_at: null }).body).toBe('Emergency alert: Medical');
@@ -677,7 +677,7 @@ describe('SendGrid email adapter against a fake transport (D43)', () => {
     apiKey: SECRET_MARKER,
     baseUrl: 'https://api.sendgrid.com',
     fromAddress: 'alerts@example.test',
-    fromName: 'Atlas',
+    fromName: 'Aarma',
   };
   const TO = 'member@example.test';
   const TEXT = 'Open this link: io.supabase.atlasmobile://login-callback/?type=signup&token=abc';
@@ -695,7 +695,7 @@ describe('SendGrid email adapter against a fake transport (D43)', () => {
     });
     expect(JSON.parse(request.body)).toEqual({
       personalizations: [{ to: [{ email: TO }] }],
-      from: { email: 'alerts@example.test', name: 'Atlas' },
+      from: { email: 'alerts@example.test', name: 'Aarma' },
       subject: 'Subject',
       content: [{ type: 'text/plain', value: TEXT }],
       tracking_settings: {
@@ -839,7 +839,7 @@ describe('SCRUM-44/59 (D70): status update notices', () => {
           preset: 'help_is_here',
         })!,
       ),
-    ).toEqual({ title: 'Atlas', body: 'Help is here' });
+    ).toEqual({ title: 'Aarma', body: 'Help is here' });
   });
 
   it('a long text is one line of at most 100 characters ending with …', () => {

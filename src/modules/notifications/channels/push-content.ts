@@ -145,7 +145,7 @@ export function pushText(
   if (isTestAlertMessage(message)) return testAlertText(message, timeZone);
   if (isStatusUpdateMessage(message)) return statusUpdateText(message, timeZone);
   if (isDeliveryFailedMessage(message)) return deliveryFailedText(message);
-  const title = message.resident_name ?? 'Atlas';
+  const title = message.resident_name ?? 'Aarma';
   const type = message.emergency_type
     ? (TYPE_LABELS[message.emergency_type] ?? 'Emergency')
     : 'Emergency';
@@ -195,7 +195,7 @@ export function shortenUpdateText(value: string): string {
 }
 
 /**
- * SCRUM-44/59 (D70): title = the resident's display name (`Atlas` when blank, as D54); body =
+ * SCRUM-44/59 (D70): title = the resident's display name (`Aarma` when blank, as D54 and D83); body =
  * `Situation worsening · 4:48 PM`, `Help is here · 4:48 PM` or the free text shortened plus the time of
  * the update in the recipient's time zone (D54).
  */
@@ -207,7 +207,7 @@ function statusUpdateText(
     ? STATUS_UPDATE_PRESET_TEXT[message.preset]
     : shortenUpdateText(message.text ?? '');
   const time = pushTime(message.occurred_at, timeZone);
-  return { title: message.resident_name ?? 'Atlas', body: time ? `${body} · ${time}` : body };
+  return { title: message.resident_name ?? 'Aarma', body: time ? `${body} · ${time}` : body };
 }
 
 /** SCRUM-71 (D73): the title of the resident's "alert not delivered" push. */

@@ -292,10 +292,10 @@ export function buildOpenApiDocument(routes: readonly DiscoveredRoute[]): JsonOb
   return sortKeys({
     openapi: '3.1.0',
     info: {
-      title: 'Atlas API',
+      title: 'Aarma API',
       version: API_VERSION,
       description:
-        'Atlas backend API. JSON properties are snake_case. Every non-2xx response uses the error envelope; `error.code` keeps the `fn:code` strings of the original SQL functions.',
+        'Aarma backend API. JSON properties are snake_case. Every non-2xx response uses the error envelope; `error.code` keeps the `fn:code` strings of the original SQL functions.',
     },
     servers: [{ url: '/' }],
     paths,

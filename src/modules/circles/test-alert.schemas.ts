@@ -55,7 +55,7 @@ export const testAlertRecipientSchema = componentSchema(
       .string()
       .nullable()
       .describe('When the push provider first accepted it for one of the member devices.'),
-    seen_at: z.string().nullable().describe('When the member opened it in Atlas.'),
+    seen_at: z.string().nullable().describe('When the member opened it in Aarma.'),
   }),
 );
 
@@ -68,7 +68,7 @@ export const testAlertStatusSchema = componentSchema(
     created_at: z.string(),
     recipient_count: z.number().int(),
     delivered_count: z.number().int().describe('Members whose push the provider accepted.'),
-    seen_count: z.number().int().describe('Members who opened it in Atlas.'),
+    seen_count: z.number().int().describe('Members who opened it in Aarma.'),
     failed_count: z.number().int(),
     pending_count: z
       .number()
@@ -77,7 +77,7 @@ export const testAlertStatusSchema = componentSchema(
     recipients: z
       .array(testAlertRecipientSchema)
       .describe(
-        'Every recipient, by name. `status`: `pending` (not sent yet or being retried), `delivered` (the push provider accepted it), `seen` (the member opened it in Atlas), `failed` (see `failure_reason`).',
+        'Every recipient, by name. `status`: `pending` (not sent yet or being retried), `delivered` (the push provider accepted it), `seen` (the member opened it in Aarma), `failed` (see `failure_reason`).',
       ),
   }),
 );

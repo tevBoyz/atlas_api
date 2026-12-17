@@ -67,7 +67,7 @@ describe('phone OTP (API-100-53)', () => {
     expect(sent.json()).toEqual({ expires_in_seconds: 600, resends_remaining: 3 });
     const sms = mailbox(app, phone).filter((m) => m.channel === 'sms');
     expect(sms).toHaveLength(1);
-    expect(sms[0].text).toMatch(/^Your Atlas code is \d{6}\. It expires in 10 minutes\.$/);
+    expect(sms[0].text).toMatch(/^Your Aarma code is \d{6}\. It expires in 10 minutes\.$/);
     const code = latestCode(app, phone)!;
     const res = await verify(phone, code);
     expect(res.statusCode).toBe(200);

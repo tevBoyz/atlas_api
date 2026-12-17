@@ -130,7 +130,7 @@ describe('SendGrid email adapter against a local fake SendGrid (stage 7.7a, D43)
     SENDGRID_API_KEY: FAKE_KEY,
     SENDGRID_API_BASE_URL: sendgrid.baseUrl,
     EMAIL_FROM_ADDRESS: FROM,
-    EMAIL_FROM_NAME: 'Atlas',
+    EMAIL_FROM_NAME: 'Aarma',
   });
 
   beforeAll(() => sendgrid.start());
@@ -161,7 +161,7 @@ describe('SendGrid email adapter against a local fake SendGrid (stage 7.7a, D43)
       expect(request.headers['content-type']).toBe('application/json');
       expect(request.body).toEqual({
         personalizations: [{ to: [{ email: to }] }],
-        from: { email: FROM, name: 'Atlas' },
+        from: { email: FROM, name: 'Aarma' },
         subject: 'Hello',
         content: [{ type: 'text/plain', value: 'Plain text body' }],
         tracking_settings: {
@@ -241,8 +241,8 @@ describe('SendGrid email adapter against a local fake SendGrid (stage 7.7a, D43)
       expect((await signUp(email)).statusCode).toBe(202);
       await waitFor(() => sendgrid.to(email).length === 1);
       const [request] = sendgrid.to(email);
-      expect(request.body.subject).toBe('Confirm your Atlas account');
-      expect(request.body.from).toEqual({ email: FROM, name: 'Atlas' });
+      expect(request.body.subject).toBe('Confirm your Aarma account');
+      expect(request.body.from).toEqual({ email: FROM, name: 'Aarma' });
       const link = linkOf(request);
       expect(link?.[1]).toBe('signup');
       expect(mailbox(app, email)).toEqual([]);
@@ -269,7 +269,7 @@ describe('SendGrid email adapter against a local fake SendGrid (stage 7.7a, D43)
       await waitFor(() => sendgrid.to(email).length === 3);
       const sent = sendgrid.to(email).slice(1);
       expect(sent.map((r) => r.body.subject).sort()).toEqual(
-        ['Reset your Atlas password', 'Your Atlas sign-in link'].sort(),
+        ['Reset your Aarma password', 'Your Aarma sign-in link'].sort(),
       );
       expect(sent.map((r) => linkOf(r)?.[1]).sort()).toEqual(['magiclink', 'recovery']);
       expect(mailbox(app, email)).toEqual([]);
